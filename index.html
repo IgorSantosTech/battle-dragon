@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Batalha: Cavaleiro vs Dragão</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="game">
+
+    <button id="btn-reiniciar" onclick="reiniciar()" title="Reiniciar partida">&#8635;</button>
+
+    <div id="battle-scene">
+      <img src="images/cenario.png" id="background">
+
+      <!-- HUDs fixas nos cantos superiores -->
+      <div class="hud hud-enemy">
+        <span class="char-name">Dragão</span>
+        <div class="hp-track">
+          <div id="hp-dragao" class="hp-bar"></div>
+        </div>
+        <span class="hp-text"><span id="vidaDragao">75</span> / 75</span>
+      </div>
+
+      <div class="hud hud-player">
+        <span class="char-name">Cavaleiro</span>
+        <div class="hp-track">
+          <div id="hp-jogador" class="hp-bar"></div>
+        </div>
+        <span class="hp-text"><span id="vidaJogador">50</span> / 50</span>
+      </div>
+
+      <!-- Sprites no chão, posicionados diretamente -->
+      <img src="images/dragao.png" id="dragao">
+      <img src="images/cavaleiro.png" id="cavaleiro">
+    </div>
+
+    <div id="bottom-panel">
+
+      <div id="menu">
+        <div class="action-title">AÇÃO</div>
+        <div class="btn-group">
+          <button onclick="atacar(5)">
+            <span class="btn-icon">&#9876;</span>
+            <span class="btn-label">Estocada</span>
+            <span class="btn-dmg">5 DMG</span>
+          </button>
+          <button onclick="atacar(10)">
+            <span class="btn-icon">&#9876;&#9876;</span>
+            <span class="btn-label">Corte</span>
+            <span class="btn-dmg">10 DMG</span>
+          </button>
+          <button onclick="atacar(15)">
+            <span class="btn-icon">&#128293;</span>
+            <span class="btn-label">Destrutivo</span>
+            <span class="btn-dmg">15 DMG</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="log-panel">
+        <div class="log-title">REGISTRO DE BATALHA</div>
+        <div id="log"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
